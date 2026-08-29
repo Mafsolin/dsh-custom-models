@@ -80,7 +80,7 @@ README.md             This documentation
 
 ## Development notes
 
-This repository intentionally contains source JavaScript rather than a generated bundle. DSH loads `src/index.js` and `src/client.js` directly through the package exports. The code uses plain JavaScript and React `createElement` so it can run in the dynamic DSH package environment without a TypeScript or JSX transform.
+This repository intentionally contains source JavaScript rather than a generated bundle. DSH loads `src/index.js` and `src/client.js` directly through the package exports. The code uses plain JavaScript and React `createElement` so it can run in the dynamic DSH package environment without a TypeScript or JSX transform. The runtime's package loader resolves the peer services from the DSH installation; do not copy a second DSH dependency tree into the profile.
 
 The plugin is compatible with DSH's existing Settings and Credentials services. It writes a provider profile as a plain JSON settings patch and uses revision fencing to avoid silently overwriting a concurrent edit.
 

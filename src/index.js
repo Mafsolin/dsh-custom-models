@@ -1,9 +1,9 @@
 import { settingsNamespace } from "@deepseek-ai/dsh-settings";
 
-const NS = settingsNamespace("llm-pi-ai");
+const NS = "llm-pi-ai";
 const ROUTE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const APIS = ["openai-completions", "openai-responses", "azure-openai-responses", "openai-codex-responses", "anthropic-messages", "bedrock-converse-stream"];
-const LEVELS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
+
 
 function clone(value) {
   if (Array.isArray(value)) return value.map(clone);
