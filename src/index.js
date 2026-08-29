@@ -1,24 +1,9 @@
 import { settingsNamespace } from "@deepseek-ai/dsh-settings";
-import z from "@deepseek-ai/schemastery";
 
 const NS = settingsNamespace("llm-pi-ai");
 const ROUTE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const APIS = ["openai-completions", "openai-responses", "azure-openai-responses", "openai-codex-responses", "anthropic-messages", "bedrock-converse-stream"];
 const LEVELS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
-
-const ProfileSchema = z.object({
-  displayName: z.string(),
-  baseURL: z.string(),
-  api: z.string(),
-  models: z.array(z.object({
-    id: z.string(),
-    name: z.string(),
-    contextWindow: z.number(),
-    maxTokens: z.number(),
-    input: z.array(z.string()),
-    reasoningEfforts: z.union([z.boolean(), z.object({})]),
-  })),
-});
 
 function clone(value) {
   if (Array.isArray(value)) return value.map(clone);
