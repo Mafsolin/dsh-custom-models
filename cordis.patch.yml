@@ -1,0 +1,6 @@
+# Add this package to a DSH profile with:
+#   dsh plugin --profile web add /path/to/dsh-custom-models
+# Then restart the profile.
+- insert:
+    - id: custom-models
+      name: dsh-custom-models
